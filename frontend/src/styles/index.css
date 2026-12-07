@@ -1,0 +1,398 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply m-0 bg-[#f4f7fb] font-sans text-slate-900 antialiased dark:bg-ink dark:text-slate-100;
+  }
+  body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle at 8% 5%,
+        rgba(79, 124, 255, 0.08),
+        transparent 27%
+      ),
+      radial-gradient(
+        circle at 92% 35%,
+        rgba(139, 92, 246, 0.07),
+        transparent 25%
+      );
+    z-index: -1;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  button,
+  a {
+    transition: 0.2s ease;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+@layer components {
+  .nav {
+    @apply sticky top-0 z-50 flex h-[72px] items-center border-b border-slate-200/80 bg-white/80 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-[#070a14]/80 md:px-8;
+  }
+  .logo {
+    @apply mr-8 flex items-center gap-2 font-display text-lg font-extrabold;
+  }
+  .logo > span {
+    @apply grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-electric to-violet text-white shadow-glow;
+  }
+  .navlinks {
+    @apply hidden items-center gap-1 lg:flex;
+  }
+  .navlinks a {
+    @apply flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm text-slate-500 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white;
+  }
+  .navlinks a.active {
+    @apply bg-blue-500/10 text-blue-600 dark:text-blue-300;
+  }
+  .navlinks.open {
+    @apply absolute left-4 right-4 top-[76px] flex flex-col items-stretch rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-white/10 dark:bg-panel lg:hidden;
+  }
+  .navlinks.open a {
+    @apply w-full;
+  }
+  .icon-btn {
+    @apply grid h-10 w-10 place-items-center rounded-xl border border-slate-200 hover:bg-slate-100 dark:border-white/10 dark:hover:bg-white/5;
+  }
+  .wallet-pill {
+    @apply flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white/60 px-2 py-1.5 text-xs dark:border-white/10 dark:bg-white/5;
+  }
+  .wallet-pill .avatar {
+    @apply grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-blue-500 to-violet text-xs font-bold text-white;
+  }
+  .wallet-pill span:nth-child(2) {
+    @apply hidden flex-col text-left sm:flex;
+  }
+  .wallet-pill small {
+    @apply text-[10px] text-slate-500;
+  }
+  .menu-item {
+    @apply flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm hover:bg-white/5;
+  }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-violet text-white shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 hover:shadow-blue-600/30;
+  }
+  .btn-secondary {
+    @apply border border-slate-300 bg-white/50 hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10;
+  }
+  .btn-danger {
+    @apply border border-red-400/20 bg-red-400/10 text-red-500 hover:bg-red-400/20 dark:text-red-300;
+  }
+  .text-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-violet dark:text-blue-300;
+  }
+  .glass {
+    @apply rounded-3xl border border-slate-200/80 bg-white/80 shadow-xl shadow-slate-300/20 backdrop-blur-xl dark:border-white/10 dark:bg-white/[.045] dark:shadow-black/20;
+  }
+  .page {
+    @apply mx-auto min-h-[calc(100vh-72px)] max-w-7xl px-5 py-12 md:px-8 md:py-16;
+  }
+  .page-title {
+    @apply mt-2 font-display text-3xl font-bold tracking-tight md:text-5xl;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[.2em] text-blue-600 dark:text-blue-300;
+  }
+  .badge {
+    @apply inline-flex w-fit items-center rounded-full border px-2.5 py-1 text-xs font-semibold;
+  }
+  .badge-blue {
+    @apply border-blue-400/20 bg-blue-400/10 text-blue-600 dark:text-blue-300;
+  }
+  .badge-green {
+    @apply border-emerald-400/20 bg-emerald-400/10 text-emerald-600 dark:text-emerald-300;
+  }
+  .badge-amber {
+    @apply border-amber-400/20 bg-amber-400/10 text-amber-600 dark:text-amber-300;
+  }
+  .badge-red {
+    @apply border-red-400/20 bg-red-400/10 text-red-600 dark:text-red-300;
+  }
+  .hero {
+    @apply relative flex min-h-[780px] items-center overflow-hidden border-b border-slate-200/60 px-5 dark:border-white/5;
+  }
+  .hero h1 {
+    @apply mt-7 font-display text-5xl font-extrabold leading-[1.06] tracking-[-.045em] md:text-7xl;
+  }
+  .hero h1 span {
+    @apply bg-gradient-to-r from-blue-500 via-violet to-fuchsia-400 bg-clip-text text-transparent;
+  }
+  .hero > div > p {
+    @apply mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-500 dark:text-slate-400;
+  }
+  .hero-chip {
+    @apply mx-auto inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-xs font-semibold text-blue-600 dark:text-blue-300;
+  }
+  .orb {
+    @apply absolute rounded-full blur-[100px];
+  }
+  .orb-a {
+    height: 420px;
+    width: 420px;
+    background: rgba(79, 124, 255, 0.18);
+    left: -180px;
+    top: 40px;
+  }
+  .orb-b {
+    height: 380px;
+    width: 380px;
+    background: rgba(139, 92, 246, 0.16);
+    right: -140px;
+    bottom: 30px;
+  }
+  .chain-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(100, 120, 180, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(100, 120, 180, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+  }
+  .network-strip {
+    @apply mx-auto mt-12 flex w-fit flex-wrap items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white/60 px-4 py-3 text-xs text-slate-500 backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+  .dot {
+    @apply h-2 w-2 rounded-full;
+  }
+  .dot.green {
+    @apply bg-emerald-400 shadow-[0_0_12px_#34d399];
+  }
+  .dot.amber {
+    @apply bg-amber-400;
+  }
+  .section {
+    @apply mx-auto max-w-7xl px-5 py-20 md:px-8;
+  }
+  .section-head {
+    @apply mb-10 max-w-2xl;
+  }
+  .section-head h2,
+  .feature-card h2,
+  .escrow-explain h2 {
+    @apply mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl;
+  }
+  .section-head > p:last-child,
+  .escrow-explain > div > p:last-child {
+    @apply mt-4 leading-7 text-slate-500 dark:text-slate-400;
+  }
+  .stepnum {
+    @apply font-mono text-xs text-slate-500;
+  }
+  .feature-card {
+    @apply relative overflow-hidden p-8 md:p-10;
+  }
+  .feature-card:after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 999px;
+    background: rgba(79, 124, 255, 0.12);
+    right: -80px;
+    top: -80px;
+    filter: blur(20px);
+  }
+  .feature-card.violet:after {
+    background: rgba(139, 92, 246, 0.16);
+  }
+  .feature-icon {
+    @apply grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-blue-500/20 to-violet/20 text-blue-500 dark:text-blue-300;
+  }
+  .checklist {
+    @apply my-8 grid gap-3;
+  }
+  .checklist span {
+    @apply flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300;
+  }
+  .checklist svg {
+    @apply h-4 w-4 text-emerald-500;
+  }
+  .escrow-explain {
+    @apply grid items-center gap-12 p-8 md:p-12 lg:grid-cols-2;
+  }
+  .escrow-flow {
+    @apply flex items-center justify-center gap-3;
+  }
+  .escrow-flow span {
+    @apply flex flex-col items-center gap-2 text-center text-xs font-semibold;
+  }
+  .escrow-flow span svg {
+    @apply h-9 w-9 rounded-xl bg-blue-400/10 p-2 text-blue-500;
+  }
+  .escrow-flow i {
+    @apply h-px w-10 bg-gradient-to-r from-blue-500 to-violet;
+  }
+  .faq {
+    @apply grid gap-3;
+  }
+  .faq details {
+    @apply rounded-2xl border border-slate-200 bg-white/70 p-5 dark:border-white/10 dark:bg-white/[.035];
+  }
+  .faq summary {
+    @apply cursor-pointer font-semibold;
+  }
+  .faq p {
+    @apply mt-3 text-sm leading-6 text-slate-500;
+  }
+  .filterbar {
+    @apply mb-7 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/70 p-3 dark:border-white/10 dark:bg-white/[.035] md:flex-row;
+  }
+  .filterbar label {
+    @apply flex flex-1 items-center gap-2 rounded-xl px-3 text-slate-500;
+  }
+  .filterbar input,
+  .filterbar select {
+    @apply w-full border-0 bg-transparent p-2 outline-none;
+  }
+  .property-grid {
+    @apply grid gap-5 md:grid-cols-2 lg:grid-cols-3;
+  }
+  .property-card {
+    @apply overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-300/20 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/[.045] dark:shadow-black/20;
+  }
+  .property-card img {
+    @apply h-60 w-full object-cover;
+  }
+  .property-card h3 {
+    @apply mt-4 text-xl font-semibold;
+  }
+  .location {
+    @apply mt-2 flex items-center gap-1 text-sm text-slate-500;
+  }
+  .location svg {
+    @apply h-4 w-4;
+  }
+  .property-price {
+    @apply mt-5 flex items-baseline gap-1;
+  }
+  .property-price b {
+    @apply text-lg;
+  }
+  .property-price span {
+    @apply text-xs text-slate-500;
+  }
+  .form-card {
+    @apply rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-xl shadow-slate-300/20 dark:border-white/10 dark:bg-white/[.045] dark:shadow-black/20 md:p-8;
+  }
+  .field-grid {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+  .field {
+    @apply mb-5 block;
+  }
+  .field > span {
+    @apply mb-2 block text-xs font-semibold text-slate-500;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    @apply w-full rounded-xl border border-slate-300 bg-white/70 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 dark:border-white/10 dark:bg-black/20;
+  }
+  .field em {
+    @apply mt-1 block text-xs not-italic text-red-400;
+  }
+  .stat-grid {
+    @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-5;
+  }
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+  table {
+    @apply w-full min-w-[680px] border-collapse text-left text-sm;
+  }
+  th {
+    @apply border-b border-slate-200 px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-white/10;
+  }
+  td {
+    @apply border-b border-slate-100 px-5 py-4 dark:border-white/5;
+  }
+  .agreement-card {
+    @apply grid items-center gap-5 p-5 hover:border-blue-400/30 md:grid-cols-[1fr_180px_120px_24px];
+  }
+  .agreement-card small,
+  .payment-row small,
+  .details-grid small {
+    display: block;
+    color: #64748b;
+    font-size: 0.72rem;
+    margin-bottom: 0.3rem;
+  }
+  .agreement-card > div:nth-child(2) b,
+  .payment-row > div:nth-child(2) b {
+    display: block;
+  }
+  .agreement-id {
+    @apply grid h-12 w-12 place-items-center rounded-2xl bg-blue-400/10 font-mono font-bold text-blue-500;
+  }
+  .details-grid {
+    @apply mt-6 grid gap-5 sm:grid-cols-2;
+  }
+  .details-grid strong {
+    @apply block text-sm font-medium;
+  }
+  .receipt {
+    @apply mt-3 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-3 text-sm dark:bg-white/5;
+  }
+  .receipt small {
+    @apply col-span-2 text-slate-500;
+  }
+  .payment-row {
+    @apply grid items-center gap-5 p-6 md:grid-cols-[1fr_180px_160px];
+  }
+  .payment-row h3 {
+    @apply mt-3 text-lg font-semibold;
+  }
+  .payment-row p {
+    @apply mt-1 text-sm text-slate-500;
+  }
+  .verify-result {
+    @apply mt-6 flex gap-3 rounded-2xl border p-4;
+  }
+  .verify-result.ok {
+    @apply border-emerald-400/20 bg-emerald-400/10 text-emerald-600 dark:text-emerald-300;
+  }
+  .verify-result.bad {
+    @apply border-red-400/20 bg-red-400/10 text-red-600 dark:text-red-300;
+  }
+  .verify-result p {
+    @apply mt-1 text-xs opacity-80;
+  }
+  .activity-list a {
+    @apply grid grid-cols-[44px_1fr_auto_18px] items-center gap-3 border-b border-slate-100 p-4 last:border-0 hover:bg-slate-100/50 dark:border-white/5 dark:hover:bg-white/[.03];
+  }
+  .activity-icon {
+    @apply grid h-10 w-10 place-items-center rounded-xl bg-blue-400/10 text-blue-500;
+  }
+  .activity-list b,
+  .activity-list small {
+    @apply block;
+  }
+  .activity-list small {
+    @apply mt-1 text-xs text-slate-500;
+  }
+}
